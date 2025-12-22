@@ -26,15 +26,13 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: Install UV
-        run: |
-          pipx install uv
-
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ env.python-version }}
-          cache: "uv"
+
+      - name: Install UV
+        uses: astral-sh/setup-uv@v7
 
       - name: Installation
         run: |
