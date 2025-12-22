@@ -2,20 +2,17 @@ from __future__ import annotations
 
 import os
 
+import matplotlib.pyplot as plt
 import numpy as np
 import numpy.typing as npt
-import matplotlib.pyplot as plt
-from PIL import Image, ImageDraw
 from IPython.core.pylabtools import print_figure
+from PIL import Image, ImageDraw
 
-# isort: off
 from othello.libcpp import CEnv
-
-# isort: on
 
 Board = npt.NDArray[np.int32]
 
-__all__ = ["Env", "make"]
+__all__ = ['Env', 'make']
 
 
 class Env(CEnv):
@@ -25,7 +22,7 @@ class Env(CEnv):
         margin = 10  # margin from disk to grid line
 
         # Initialize board with green color
-        img = Image.new("RGB", (size, size), color="#007700")
+        img = Image.new('RGB', (size, size), color='#007700')
         draw = ImageDraw.Draw(img)
 
         # If board history exists, highlight last move
@@ -35,16 +32,16 @@ class Env(CEnv):
             if 0 <= i < 8 and 0 <= j < 8:
                 x = i * csize
                 y = j * csize
-                draw.rectangle((x, y, x + csize, y + csize), fill="#00aa00")
+                draw.rectangle((x, y, x + csize, y + csize), fill='#00aa00')
 
         # Grid lines
         for i in range(1, 8):
             y = i * csize
-            draw.line((0, y, size, y), "black", width=3)
+            draw.line((0, y, size, y), 'black', width=3)
 
         for j in range(1, 8):
             x = j * csize
-            draw.line((x, 0, x, size), "black", width=2)
+            draw.line((x, 0, x, size), 'black', width=2)
 
         # Stars
         stars = [
@@ -54,11 +51,11 @@ class Env(CEnv):
             (csize * 6 - 10, csize * 6 - 10, csize * 6 + 10, csize * 6 + 10),
         ]
         for st in stars:
-            draw.ellipse(st, fill="black")
+            draw.ellipse(st, fill='black')
 
         # Disks
-        B = (self.board == +1).astype("int32")
-        W = (self.board == -1).astype("int32")
+        B = (self.board == +1).astype('int32')
+        W = (self.board == -1).astype('int32')
         for i in range(8):
             for j in range(8):
                 px = j * csize + margin
@@ -66,45 +63,45 @@ class Env(CEnv):
                 diameter = csize - margin * 2
                 xy = (px, py, px + diameter, py + diameter)
                 if B[i, j] != 0:
-                    draw.ellipse(xy, fill="black")
+                    draw.ellipse(xy, fill='black')
                 if W[i, j] != 0:
-                    draw.ellipse(xy, fill="white")
+                    draw.ellipse(xy, fill='white')
 
-        return np.array(img, dtype="uint8")
+        return np.array(img, dtype='uint8')
 
     def __repr__(self) -> str:
-        B = (self.board == +1).astype("int32")
-        W = (self.board == -1).astype("int32")
+        B = (self.board == +1).astype('int32')
+        W = (self.board == -1).astype('int32')
 
-        sep = "+-" * 8 + "+" + os.linesep
-        ret = ""
+        sep = '+-' * 8 + '+' + os.linesep
+        ret = ''
         ret += sep
         for i in range(self.board.shape[0]):
-            ret += "|"
+            ret += '|'
             for j in range(self.board.shape[1]):
                 if B[i, j] != 0:
-                    ret += "o"
+                    ret += 'o'
                 elif W[i, j] != 0:
-                    ret += "x"
+                    ret += 'x'
                 else:
-                    ret += " "
-                ret += "|"
+                    ret += ' '
+                ret += '|'
             ret += os.linesep
             ret += sep
         return ret
 
     def __dir__(self) -> list[str]:
         return [
-            "copy",
-            "reset",
-            "update",
-            "undo",
-            "legal_moves",
-            "render",
-            "count",
-            "is_done",
-            "is_win",
-            "is_lose",
+            'copy',
+            'reset',
+            'update',
+            'undo',
+            'legal_moves',
+            'render',
+            'count',
+            'is_done',
+            'is_win',
+            'is_lose',
         ]
 
     def _repr_png_(self):
@@ -118,10 +115,10 @@ class Env(CEnv):
         ax.set(
             xticks=np.arange(csize // 2, size, csize),
             yticks=np.arange(csize // 2, size, csize),
-            xticklabels=[chr(ord("A") + i) for i in range(8)],
+            xticklabels=[chr(ord('A') + i) for i in range(8)],
             yticklabels=np.arange(1, 9),
         )
-        data = print_figure(fig, "png")
+        data = print_figure(fig, 'png')
         plt.close(fig)
         return data
 

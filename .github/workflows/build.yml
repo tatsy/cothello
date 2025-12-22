@@ -17,7 +17,7 @@ jobs:
       matrix:
         os: ["windows-latest", "macos-latest", "macos-13", "ubuntu-latest"]
         python-version-major: [3]
-        python-version-minor: [9, 10, 11]
+        python-version-minor: [9, 10, 11, 12, 13]
     env:
       python-version: ${{ format('{0}.{1}', matrix.python-version-major, matrix.python-version-minor) }}
 
@@ -26,29 +26,25 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v4
 
-      - name: Install Poetry
+      - name: Install UV
         run: |
-          pipx install poetry
+          pipx install uv
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: ${{ env.python-version }}
-          cache: "poetry"
-
-      - name: Upgrade Poetry
-        run: |
-          pip install --quiet --upgrade poetry
+          cache: "uv"
 
       - name: Installation
         run: |
-          poetry build -f wheel
-          poetry install
+          uv build
+          uv sync --frozen
 
       - name: Check
         run: |
-          poetry run python -c "import othello"
-          poetry run pytest
+          uv run python -c "import othello"
+          uv run pytest
 
       - name: Create release
         if: startsWith(github.ref, 'refs/tags/')

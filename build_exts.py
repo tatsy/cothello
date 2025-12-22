@@ -1,8 +1,8 @@
 import platform
 
-from setuptools.errors import CCompilerError, PackageDiscoveryError
 from pybind11.setup_helpers import Pybind11Extension
 from setuptools.command.build_ext import build_ext
+from setuptools.errors import CCompilerError, PackageDiscoveryError
 
 ext_modules = [
     Pybind11Extension(

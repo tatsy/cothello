@@ -1,0 +1,50 @@
+{
+  // Python
+  "[python]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.organizeImports.isort": "never",
+      "source.organizeImports.ruff": "explicit",
+      "source.fixAll.ruff": "explicit"
+    }
+  },
+  "ruff.enable": true,
+  "ruff.lint.enable": true,
+  "ruff.configuration": "${workspaceFolder}/pyproject.toml",
+  "ruff.configurationPreference": "filesystemFirst",
+  "[c][cxx][cuda]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": false,
+    "editor.formatOnType": false
+  },
+  // C++
+  "C_Cpp.codeAnalysis.clangTidy.path": "clang-tidy",
+  "C_Cpp.codeAnalysis.clangTidy.enabled": false,
+  "C_Cpp.codeAnalysis.clangTidy.useBuildPath": false,
+  "C_Cpp.codeAnalysis.runAutomatically": false,
+  "C_Cpp.codeAnalysis.exclude": {
+    "${workspaceFolder}/src/eigen3": false
+  },
+  // C/C++ Flylint
+  "c-cpp-flylint.debug": true,
+  "c-cpp-flylint.language": "c++",
+  "c-cpp-flylint.standard": ["c++17"],
+  "c-cpp-flylint.clang.enable": false,
+  "c-cpp-flylint.cppcheck.enable": true,
+  "c-cpp-flylint.cppcheck.extraArgs": [],
+  "c-cpp-flylint.cppcheck.suppressions": [],
+  "c-cpp-flylint.lizard.enable": false,
+  "c-cpp-flylint.flawfinder.enable": false,
+  "c-cpp-flylint.flexelint.enable": false,
+  "c-cpp-flylint.pclintplus.enable": false,
+  "c-cpp-flylint.defines": [],
+  "[c][cpp]": {
+    "editor.formatOnSave": true,
+    "editor.formatOnType": false
+  },
+  // CMake
+  "cmake.useCMakePresets": "auto"
+}

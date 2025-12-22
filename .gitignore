@@ -16,7 +16,11 @@ setup.py
 *.bak
 *.sav.tmp
 
-_build/
-openml/
-dist/
-build/
+_build
+openml
+dist
+build
+
+.venv
+.mypy_cache
+.pytest_cache

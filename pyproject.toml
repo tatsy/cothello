@@ -1,57 +1,88 @@
-[build-system]
-requires = ["setuptools", "numpy~=1.26.0", "poetry_core>=1.5.0", "pybind11>=1.2.0"]
-build-backend = "poetry.core.masonry.api"
-
-[tool.poetry]
+[project]
 name = "othello"
 version = "2.2.1"
 description = "C++ othello environment using bitboard."
-authors = ["Tatsuya Yatagawa <tatsy.mail@gmail.com>"]
+authors = [{ name = "Tatsuya Yatagawa", email = "tatsy.mail@gmail.com" }]
 readme = "README.md"
-license = "CC BY-NC-SA 4.0"
+license = "CC-BY-NC-SA-4.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9,<3.14"
+urls = { Repository = "https://github.com/tatsy/cothello" }
+classifiers = [
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "numpy>=2.0.2",
+  "ipython>=8.18.1",
+  "matplotlib>=3.9.4",
+  "pillow>=11.3.0",
+  "pybind11>=3.0.1",
+]
 
-packages = [{ include = "./othello" }]
+[tool.scikit-build]
+build-dir = "build"
+minimum-version = "0.11"
+ninja.make-fallback = true
+logging.level = "INFO"
+build.verbose = true
+
+[tool.scikit-build.wheel]
+packages = ["othello"]
 exclude = ["dist/*", ".github/*", "tests/*", ".pytest_cache/*", ".mypy_cache/*"]
 
-[tool.poetry.build]
-script = "build_exts.py"
-generate-setup-file = true
+[tool.scikit-build.cmake]
+version = ">=3.22"
+source-dir = "."
+args = []
 
-[tool.poetry.dependencies]
-python = ">=3.9,<3.12"
-numpy = "~=1.26.0"
-matplotlib = "*"
-pybind11 = ">=1.2.0"
-cython = "*"
-ipython = "*"
+[build-system]
+requires = [
+  "scikit_build_core>=0.11",
+  "pybind11>=2.10",
+  "numpy",
+  "cmake",
+  "ninja",
+]
+build-backend = "scikit_build_core.build"
 
-[tool.poetry.group.dev.dependencies]
-pyproject-flake8 = "^6.0.0"
-mypy = "^1.4.1"
-isort = "^5.12.0"
-black = "^23.3.0"
-pytest = "^7.4.3"
+[dependency-groups]
+dev = [
+  "flake8-pyproject>=1.2.4",
+  "mypy>=1.19.1",
+  "pytest>=8.4.2",
+  "ruff>=0.14.10",
+]
 
-[tool.isort]
-profile = "black"
-length_sort = true
-line_length = 99
+[tool.ruff]
+line-length = 99
+target-version = "py311"
+
+[tool.ruff.format]
+quote-style = "single"
+
+[tool.ruff.lint]
+select = ["E", "W", "F"]
+ignore = []
+fixable = ["ALL"]
+unfixable = []
+
+[tool.ruff.lint.isort]
+length-sort = true
+length-sort-straight = true
+known-first-party = ["othello"]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 follow_imports = "silent"
+plugins = ["numpy.typing.mypy_plugin"]
 disallow_any_generics = true
 strict_optional = true
 check_untyped_defs = true
 allow_redefinition = true
-
-[tool.flake8]
-max-line-length = 99
-ignore = "Q000,E127,E203,E402,W503,W504"
-
-[tool.black]
-target-version = ["py39", "py310", "py311"]
-line-length = 99
 
 [tool.pytest.ini_options]
 log_cli = true
