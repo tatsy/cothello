@@ -14,7 +14,7 @@ if(MSVC)
 endif()
 
 if (APPLE)
-  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.15" CACHE STRING "Minmum OS X deployment version")
+  set(CMAKE_OSX_DEPLOYMENT_TARGET "10.14" CACHE STRING "Minmum OS X deployment version")
 endif()
 
 # Find packages
