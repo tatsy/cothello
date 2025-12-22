@@ -1,6 +1,6 @@
 [project]
 name = "othello"
-version = "2.2.1"
+version = "2.2.2"
 description = "C++ othello environment using bitboard."
 authors = [{ name = "Tatsuya Yatagawa", email = "tatsy.mail@gmail.com" }]
 readme = "README.md"
